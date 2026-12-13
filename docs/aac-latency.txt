@@ -2,99 +2,99 @@ goos: darwin
 goarch: arm64
 pkg: github.com/lalmax-pro/go-audiokit/api
 cpu: Apple M3
-BenchmarkAACLatency/Stereo         	    8298	     43560 ns/op	     288 B/op	       1 allocs/op
-BenchmarkAACLatency/Speech         	    5340	     63987 ns/op	     310 B/op	       1 allocs/op
-BenchmarkAACLatency/Surround       	    2679	    134942 ns/op	     768 B/op	       1 allocs/op
-BenchmarkAACLatency/IndependentStereo         	    8293	     43527 ns/op	     288 B/op	       1 allocs/op
-BenchmarkAACLatency/IndependentSpeech         	    4028	     85949 ns/op	     342 B/op	       1 allocs/op
+BenchmarkAACLatency/Stereo         	   10000	     32659 ns/op	     288 B/op	       1 allocs/op
+BenchmarkAACLatency/Speech         	    8434	     41400 ns/op	     310 B/op	       1 allocs/op
+BenchmarkAACLatency/Surround       	    3537	    101807 ns/op	     768 B/op	       1 allocs/op
+BenchmarkAACLatency/IndependentStereo         	   10000	     31932 ns/op	     288 B/op	       1 allocs/op
+BenchmarkAACLatency/IndependentSpeech         	    7039	     49479 ns/op	     342 B/op	       1 allocs/op
 PASS
 goos: darwin
 goarch: arm64
 pkg: github.com/lalmax-pro/go-audiokit/api
 cpu: Apple M3
-BenchmarkAACLatency/Stereo-4         	    8283	     43488 ns/op	     288 B/op	       1 allocs/op
-BenchmarkAACLatency/Speech-4         	    5352	     64148 ns/op	     310 B/op	       1 allocs/op
-BenchmarkAACLatency/Surround-4       	    4434	     81843 ns/op	     927 B/op	       7 allocs/op
-BenchmarkAACLatency/IndependentStereo-4         	    9699	     36770 ns/op	     336 B/op	       3 allocs/op
-BenchmarkAACLatency/IndependentSpeech-4         	    5700	     57795 ns/op	     390 B/op	       3 allocs/op
+BenchmarkAACLatency/Stereo-4         	   10000	     32553 ns/op	     288 B/op	       1 allocs/op
+BenchmarkAACLatency/Speech-4         	    8979	     40138 ns/op	     310 B/op	       1 allocs/op
+BenchmarkAACLatency/Surround-4       	    4754	     72451 ns/op	     925 B/op	       7 allocs/op
+BenchmarkAACLatency/IndependentStereo-4         	   10000	     30444 ns/op	     336 B/op	       3 allocs/op
+BenchmarkAACLatency/IndependentSpeech-4         	    8434	     40521 ns/op	     390 B/op	       3 allocs/op
 PASS
 goos: darwin
 goarch: arm64
 pkg: github.com/lalmax-pro/go-audiokit/api
 cpu: Apple M3
-BenchmarkAACLatency/Stereo         	    8275	     43468 ns/op	     288 B/op	       1 allocs/op
-BenchmarkAACLatency/Speech         	    5220	     64404 ns/op	     310 B/op	       1 allocs/op
-BenchmarkAACLatency/Surround       	    2653	    134944 ns/op	     768 B/op	       1 allocs/op
-BenchmarkAACLatency/IndependentStereo         	    8210	     43382 ns/op	     288 B/op	       1 allocs/op
-BenchmarkAACLatency/IndependentSpeech         	    4164	     86185 ns/op	     342 B/op	       1 allocs/op
+BenchmarkAACLatency/Stereo         	   10000	     32701 ns/op	     288 B/op	       1 allocs/op
+BenchmarkAACLatency/Speech         	    8287	     40252 ns/op	     310 B/op	       1 allocs/op
+BenchmarkAACLatency/Surround       	    3488	    113261 ns/op	     768 B/op	       1 allocs/op
+BenchmarkAACLatency/IndependentStereo         	    9784	     37247 ns/op	     288 B/op	       1 allocs/op
+BenchmarkAACLatency/IndependentSpeech         	    6280	     55904 ns/op	     342 B/op	       1 allocs/op
 PASS
 goos: darwin
 goarch: arm64
 pkg: github.com/lalmax-pro/go-audiokit/api
 cpu: Apple M3
-BenchmarkAACLatency/Stereo-4         	    8252	     43708 ns/op	     288 B/op	       1 allocs/op
-BenchmarkAACLatency/Speech-4         	    5365	     65053 ns/op	     310 B/op	       1 allocs/op
-BenchmarkAACLatency/Surround-4       	    4378	    103080 ns/op	     926 B/op	       7 allocs/op
-BenchmarkAACLatency/IndependentStereo-4         	    8610	     40247 ns/op	     336 B/op	       3 allocs/op
-BenchmarkAACLatency/IndependentSpeech-4         	    5713	     57934 ns/op	     390 B/op	       3 allocs/op
+BenchmarkAACLatency/Stereo-4         	   10000	     32715 ns/op	     288 B/op	       1 allocs/op
+BenchmarkAACLatency/Speech-4         	    8470	     40031 ns/op	     310 B/op	       1 allocs/op
+BenchmarkAACLatency/Surround-4       	    4818	     72580 ns/op	     925 B/op	       7 allocs/op
+BenchmarkAACLatency/IndependentStereo-4         	   10000	     30022 ns/op	     336 B/op	       3 allocs/op
+BenchmarkAACLatency/IndependentSpeech-4         	    8070	     39646 ns/op	     390 B/op	       3 allocs/op
 PASS
 goos: darwin
 goarch: arm64
 pkg: github.com/lalmax-pro/go-audiokit/api
 cpu: Apple M3
-BenchmarkAACLatency/Stereo         	    8256	     43680 ns/op	     288 B/op	       1 allocs/op
-BenchmarkAACLatency/Speech         	    5373	     64101 ns/op	     310 B/op	       1 allocs/op
-BenchmarkAACLatency/Surround       	    2677	    134505 ns/op	     768 B/op	       1 allocs/op
-BenchmarkAACLatency/IndependentStereo         	    8276	     43301 ns/op	     288 B/op	       1 allocs/op
-BenchmarkAACLatency/IndependentSpeech         	    4052	     85533 ns/op	     342 B/op	       1 allocs/op
+BenchmarkAACLatency/Stereo         	   10000	     32636 ns/op	     288 B/op	       1 allocs/op
+BenchmarkAACLatency/Speech         	    8227	     40051 ns/op	     310 B/op	       1 allocs/op
+BenchmarkAACLatency/Surround       	    3512	    102423 ns/op	     768 B/op	       1 allocs/op
+BenchmarkAACLatency/IndependentStereo         	   10000	     32037 ns/op	     288 B/op	       1 allocs/op
+BenchmarkAACLatency/IndependentSpeech         	    7026	     49807 ns/op	     342 B/op	       1 allocs/op
 PASS
 goos: darwin
 goarch: arm64
 pkg: github.com/lalmax-pro/go-audiokit/api
 cpu: Apple M3
-BenchmarkAACLatency/Stereo-4         	    8296	     43731 ns/op	     288 B/op	       1 allocs/op
-BenchmarkAACLatency/Speech-4         	    5355	     64876 ns/op	     310 B/op	       1 allocs/op
-BenchmarkAACLatency/Surround-4       	    4363	     82090 ns/op	     926 B/op	       7 allocs/op
-BenchmarkAACLatency/IndependentStereo-4         	    9870	     36817 ns/op	     336 B/op	       3 allocs/op
-BenchmarkAACLatency/IndependentSpeech-4         	    5894	     57389 ns/op	     390 B/op	       3 allocs/op
+BenchmarkAACLatency/Stereo-4         	   10000	     33811 ns/op	     288 B/op	       1 allocs/op
+BenchmarkAACLatency/Speech-4         	    8184	     40335 ns/op	     310 B/op	       1 allocs/op
+BenchmarkAACLatency/Surround-4       	    4864	     72599 ns/op	     926 B/op	       7 allocs/op
+BenchmarkAACLatency/IndependentStereo-4         	   10000	     33501 ns/op	     336 B/op	       3 allocs/op
+BenchmarkAACLatency/IndependentSpeech-4         	    4419	     76301 ns/op	     390 B/op	       3 allocs/op
 PASS
 goos: darwin
 goarch: arm64
 pkg: github.com/lalmax-pro/go-audiokit/api
 cpu: Apple M3
-BenchmarkAACLatency/Stereo         	    8262	     43498 ns/op	     288 B/op	       1 allocs/op
-BenchmarkAACLatency/Speech         	    5232	     64167 ns/op	     310 B/op	       1 allocs/op
-BenchmarkAACLatency/Surround       	    2682	    134536 ns/op	     768 B/op	       1 allocs/op
-BenchmarkAACLatency/IndependentStereo         	    8262	     43297 ns/op	     288 B/op	       1 allocs/op
-BenchmarkAACLatency/IndependentSpeech         	    4084	    124578 ns/op	     342 B/op	       1 allocs/op
+BenchmarkAACLatency/Stereo         	    4462	    334715 ns/op	     288 B/op	       1 allocs/op
+BenchmarkAACLatency/Speech         	    2272	    156517 ns/op	     310 B/op	       1 allocs/op
+BenchmarkAACLatency/Surround       	    2041	    232610 ns/op	     768 B/op	       1 allocs/op
+BenchmarkAACLatency/IndependentStereo         	    3163	    136150 ns/op	     288 B/op	       1 allocs/op
+BenchmarkAACLatency/IndependentSpeech         	    2893	    253274 ns/op	     342 B/op	       1 allocs/op
 PASS
 goos: darwin
 goarch: arm64
 pkg: github.com/lalmax-pro/go-audiokit/api
 cpu: Apple M3
-BenchmarkAACLatency/Stereo-4         	    8194	     44192 ns/op	     288 B/op	       1 allocs/op
-BenchmarkAACLatency/Speech-4         	    5392	     64256 ns/op	     310 B/op	       1 allocs/op
-BenchmarkAACLatency/Surround-4       	    4384	     81873 ns/op	     926 B/op	       7 allocs/op
-BenchmarkAACLatency/IndependentStereo-4         	    9837	     36687 ns/op	     336 B/op	       3 allocs/op
-BenchmarkAACLatency/IndependentSpeech-4         	    5788	     57839 ns/op	     390 B/op	       3 allocs/op
+BenchmarkAACLatency/Stereo-4         	   10000	     32713 ns/op	     288 B/op	       1 allocs/op
+BenchmarkAACLatency/Speech-4         	    8190	     39610 ns/op	     310 B/op	       1 allocs/op
+BenchmarkAACLatency/Surround-4       	    5100	     71890 ns/op	     925 B/op	       7 allocs/op
+BenchmarkAACLatency/IndependentStereo-4         	   10000	     30079 ns/op	     336 B/op	       3 allocs/op
+BenchmarkAACLatency/IndependentSpeech-4         	    8235	     40226 ns/op	     391 B/op	       3 allocs/op
 PASS
 goos: darwin
 goarch: arm64
 pkg: github.com/lalmax-pro/go-audiokit/api
 cpu: Apple M3
-BenchmarkAACLatency/Stereo         	    8203	     43555 ns/op	     288 B/op	       1 allocs/op
-BenchmarkAACLatency/Speech         	    5392	     64110 ns/op	     310 B/op	       1 allocs/op
-BenchmarkAACLatency/Surround       	    2688	    134302 ns/op	     768 B/op	       1 allocs/op
-BenchmarkAACLatency/IndependentStereo         	    8314	     43227 ns/op	     288 B/op	       1 allocs/op
-BenchmarkAACLatency/IndependentSpeech         	    4147	     85007 ns/op	     342 B/op	       1 allocs/op
+BenchmarkAACLatency/Stereo         	   10000	     32597 ns/op	     288 B/op	       1 allocs/op
+BenchmarkAACLatency/Speech         	    8253	     39933 ns/op	     310 B/op	       1 allocs/op
+BenchmarkAACLatency/Surround       	    3526	    102636 ns/op	     768 B/op	       1 allocs/op
+BenchmarkAACLatency/IndependentStereo         	   10000	     32186 ns/op	     288 B/op	       1 allocs/op
+BenchmarkAACLatency/IndependentSpeech         	    6982	     71701 ns/op	     342 B/op	       1 allocs/op
 PASS
 goos: darwin
 goarch: arm64
 pkg: github.com/lalmax-pro/go-audiokit/api
 cpu: Apple M3
-BenchmarkAACLatency/Stereo-4         	    8245	     43446 ns/op	     288 B/op	       1 allocs/op
-BenchmarkAACLatency/Speech-4         	    5284	     63837 ns/op	     310 B/op	       1 allocs/op
-BenchmarkAACLatency/Surround-4       	    4371	     81904 ns/op	     927 B/op	       7 allocs/op
-BenchmarkAACLatency/IndependentStereo-4         	    9441	     36632 ns/op	     336 B/op	       3 allocs/op
-BenchmarkAACLatency/IndependentSpeech-4         	    5764	     57674 ns/op	     390 B/op	       3 allocs/op
+BenchmarkAACLatency/Stereo-4         	    6081	     56778 ns/op	     288 B/op	       1 allocs/op
+BenchmarkAACLatency/Speech-4         	    8418	     39582 ns/op	     310 B/op	       1 allocs/op
+BenchmarkAACLatency/Surround-4       	    5143	     70584 ns/op	     922 B/op	       7 allocs/op
+BenchmarkAACLatency/IndependentStereo-4         	   12019	     29992 ns/op	     336 B/op	       3 allocs/op
+BenchmarkAACLatency/IndependentSpeech-4         	    8262	     41136 ns/op	     390 B/op	       3 allocs/op
 PASS

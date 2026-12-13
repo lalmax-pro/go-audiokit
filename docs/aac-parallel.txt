@@ -2,44 +2,44 @@ goos: darwin
 goarch: arm64
 pkg: github.com/lalmax-pro/go-audiokit/api
 cpu: Apple M3
-BenchmarkAACParallelDecode/streams=1-8         	    6890	     43931 ns/op	     22763 frames/s	    4144 B/op	       2 allocs/op
-BenchmarkAACParallelDecode/streams=8-8         	   46623	     20497 ns/op	     48789 frames/s	    4144 B/op	       2 allocs/op
-BenchmarkAACParallelDecode/streams=32-8        	   39832	     11032 ns/op	     90645 frames/s	    4144 B/op	       2 allocs/op
-BenchmarkAACParallelDecode/streams=64-8        	   38634	     10887 ns/op	     91853 frames/s	    4145 B/op	       2 allocs/op
+BenchmarkAACParallelDecode/streams=1-8         	   12373	     25702 ns/op	     38908 frames/s	    4144 B/op	       2 allocs/op
+BenchmarkAACParallelDecode/streams=8-8         	   65288	     15472 ns/op	     64635 frames/s	    4144 B/op	       2 allocs/op
+BenchmarkAACParallelDecode/streams=32-8        	   36277	      9869 ns/op	    101326 frames/s	    4144 B/op	       2 allocs/op
+BenchmarkAACParallelDecode/streams=64-8        	   40351	     11519 ns/op	     86814 frames/s	    4144 B/op	       2 allocs/op
 PASS
 goos: darwin
 goarch: arm64
 pkg: github.com/lalmax-pro/go-audiokit/api
 cpu: Apple M3
-BenchmarkAACParallelDecode/streams=1-8         	   10000	     32145 ns/op	     31109 frames/s	    4145 B/op	       2 allocs/op
-BenchmarkAACParallelDecode/streams=8-8         	   51412	      6183 ns/op	    161730 frames/s	    4144 B/op	       2 allocs/op
-BenchmarkAACParallelDecode/streams=32-8        	   42495	     15725 ns/op	     63593 frames/s	    4144 B/op	       2 allocs/op
-BenchmarkAACParallelDecode/streams=64-8        	   47508	     10932 ns/op	     91472 frames/s	    4144 B/op	       2 allocs/op
+BenchmarkAACParallelDecode/streams=1-8         	   10000	     34745 ns/op	     28781 frames/s	    4145 B/op	       2 allocs/op
+BenchmarkAACParallelDecode/streams=8-8         	   28950	     12670 ns/op	     78925 frames/s	    4144 B/op	       2 allocs/op
+BenchmarkAACParallelDecode/streams=32-8        	   41482	     10373 ns/op	     96402 frames/s	    4144 B/op	       2 allocs/op
+BenchmarkAACParallelDecode/streams=64-8        	   39351	      8602 ns/op	    116247 frames/s	    4144 B/op	       2 allocs/op
 PASS
 goos: darwin
 goarch: arm64
 pkg: github.com/lalmax-pro/go-audiokit/api
 cpu: Apple M3
-BenchmarkAACParallelDecode/streams=1-8         	    9957	     31874 ns/op	     31373 frames/s	    4144 B/op	       2 allocs/op
-BenchmarkAACParallelDecode/streams=8-8         	   58580	      9204 ns/op	    108648 frames/s	    4144 B/op	       2 allocs/op
-BenchmarkAACParallelDecode/streams=32-8        	   52678	      9892 ns/op	    101094 frames/s	    4144 B/op	       2 allocs/op
-BenchmarkAACParallelDecode/streams=64-8        	   41980	     13901 ns/op	     71939 frames/s	    4144 B/op	       2 allocs/op
+BenchmarkAACParallelDecode/streams=1-8         	    8236	     43717 ns/op	     22874 frames/s	    4145 B/op	       2 allocs/op
+BenchmarkAACParallelDecode/streams=8-8         	   44917	     14773 ns/op	     67690 frames/s	    4144 B/op	       2 allocs/op
+BenchmarkAACParallelDecode/streams=32-8        	   40693	     11116 ns/op	     89957 frames/s	    4144 B/op	       2 allocs/op
+BenchmarkAACParallelDecode/streams=64-8        	   30265	     11595 ns/op	     86242 frames/s	    4144 B/op	       2 allocs/op
 PASS
 goos: darwin
 goarch: arm64
 pkg: github.com/lalmax-pro/go-audiokit/api
 cpu: Apple M3
-BenchmarkAACParallelDecode/streams=1-8         	   10000	     31832 ns/op	     31415 frames/s	    4144 B/op	       2 allocs/op
-BenchmarkAACParallelDecode/streams=8-8         	   59028	     10425 ns/op	     95920 frames/s	    4144 B/op	       2 allocs/op
-BenchmarkAACParallelDecode/streams=32-8        	   32800	      9915 ns/op	    100861 frames/s	    4144 B/op	       2 allocs/op
-BenchmarkAACParallelDecode/streams=64-8        	   41173	      9810 ns/op	    101941 frames/s	    4144 B/op	       2 allocs/op
+BenchmarkAACParallelDecode/streams=1-8         	   12484	     30910 ns/op	     32352 frames/s	    4144 B/op	       2 allocs/op
+BenchmarkAACParallelDecode/streams=8-8         	   40045	     16777 ns/op	     59607 frames/s	    4144 B/op	       2 allocs/op
+BenchmarkAACParallelDecode/streams=32-8        	   34770	     14554 ns/op	     68707 frames/s	    4144 B/op	       2 allocs/op
+BenchmarkAACParallelDecode/streams=64-8        	   29019	     12232 ns/op	     81750 frames/s	    4144 B/op	       2 allocs/op
 PASS
 goos: darwin
 goarch: arm64
 pkg: github.com/lalmax-pro/go-audiokit/api
 cpu: Apple M3
-BenchmarkAACParallelDecode/streams=1-8         	   10348	     31871 ns/op	     31376 frames/s	    4144 B/op	       2 allocs/op
-BenchmarkAACParallelDecode/streams=8-8         	   61384	     11135 ns/op	     89804 frames/s	    4144 B/op	       2 allocs/op
-BenchmarkAACParallelDecode/streams=32-8        	   25414	     12457 ns/op	     80276 frames/s	    4144 B/op	       2 allocs/op
-BenchmarkAACParallelDecode/streams=64-8        	   41762	     10340 ns/op	     96708 frames/s	    4144 B/op	       2 allocs/op
+BenchmarkAACParallelDecode/streams=1-8         	   13173	     25907 ns/op	     38600 frames/s	    4144 B/op	       2 allocs/op
+BenchmarkAACParallelDecode/streams=8-8         	   70506	      8020 ns/op	    124685 frames/s	    4144 B/op	       2 allocs/op
+BenchmarkAACParallelDecode/streams=32-8        	   40281	      9624 ns/op	    103910 frames/s	    4144 B/op	       2 allocs/op
+BenchmarkAACParallelDecode/streams=64-8        	   43147	     10474 ns/op	     95478 frames/s	    4144 B/op	       2 allocs/op
 PASS

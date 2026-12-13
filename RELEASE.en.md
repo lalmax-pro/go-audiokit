@@ -25,7 +25,7 @@ Open `tone.wav` in an audio player. The HE-AAC v2 sample decodes to stereo at 48
 
 Checks passed for 156 speech conversions, 26 channel probes and [nine HE-AAC reference streams](testdata/he/README.md). All 210 ffplay checks reached the end of playback using the SDL dummy audio driver. Automated checks cover decoding, waveforms, channels and duration. Assess listening quality on the target device.
 
-The [benchmark CSV](docs/benchmark-summary.csv) covers 67 cases with five runs each on an Apple M3 running macOS 15.5 and Go 1.26.2 with CGO disabled. The table shows median single-core times per frame for 48 kHz test tones. The CSV includes `GOMAXPROCS`, timings in nanoseconds, heap allocations and the raw data file for each case. Blank cells indicate unreported metrics.
+The [benchmark CSV](https://github.com/lalmax-pro/go-audiokit/blob/v0.1.0/docs/benchmark-summary.csv) covers 67 cases with five runs each on an Apple M3 running macOS 15.5 and Go 1.26.2 with CGO disabled. The table shows median single-core times per frame for 48 kHz test tones. The CSV includes `GOMAXPROCS`, timings in nanoseconds, heap allocations and the raw data file for each case. Blank cells indicate unreported metrics.
 
 | Operation | Samples per channel | Time |
 |---|---:|---:|

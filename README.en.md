@@ -1,12 +1,28 @@
 # Go AudioKit
 
-[Chinese version](README.md) · [Go API](#use-the-go-library) · [CLI examples](demo/README.en.md) · [Benchmark results](#benchmarks) · [Release notes](RELEASE.en.md) · [Benchmarks CSV](docs/benchmark-summary.csv)
+[Chinese version](README.md) · [Go API](#use-the-go-library) · [CLI examples](demo/README.en.md) · [Benchmark results](#benchmarks) · [Release notes](RELEASE.en.md) · [Benchmarks CSV](docs/benchmark-summary.csv) · [v0.1.0 comparison](docs/benchmark-v0.1.0.csv)
 
-Go AudioKit is a pure Go library for audio transcoding, encoding, decoding and resampling. It supports AAC-LC encoding and decoding, HE-AAC v1/v2 decoding, Opus, FLAC, Ogg Vorbis, ALAC, WAV/PCM, G.711 and G.726, plus MP3 decoding. Use the Go APIs for streaming audio or the included command-line tools for files. The library builds with `CGO_ENABLED=0`.
+Go AudioKit is a Go library for audio transcoding, encoding, decoding and resampling. It supports AAC-LC encoding and decoding, HE-AAC v1/v2 decoding, Opus, FLAC, Ogg Vorbis, ALAC, WAV/PCM, G.711 and G.726, plus MP3 decoding. Use the Go APIs for streaming audio or the included command-line tools for files. The library builds with `CGO_ENABLED=0`.
+
+## AAC acceleration and Go versions
+
+The minimum version remains Go 1.26.2. The default build selects an implementation automatically. It requires no CGO, custom build flags or experimental APIs.
+
+| Architecture | AAC window and fold | FFT shared by AAC, HE-AAC and Vorbis |
+|---|---|---|
+| ARM64 | NEON | NEON |
+| AMD64 | SSE2 | AVX2 when available, otherwise SSE2 |
+| Other | Go | Go |
+
+Run `go test -tags=purego ./...` to exercise this project's generic Go paths. Third-party packages may have their own SIMD controls. To isolate the transform, run `go test ./internal/mdct -run '^$' -bench BenchmarkCosine -benchmem -cpu 1 -count 5` and repeat with `-tags=purego`.
+
+To evaluate toolchain changes, repeat the benchmarks with [Go 1.27](https://go.dev/doc/go1.27) on the same hardware and inputs. It extends ARM64 SIMD support. The experimental `simd` and `simd/archsimd` APIs still require `GOEXPERIMENT=simd`. These kernels use Go assembly, so upgrading the toolchain does not automatically select those APIs.
 
 ## Benchmarks
 
-Measured on December 13, 2026 on an 8-core Apple M3 running macOS 15.5 (arm64), Go 1.26.2, `CGO_ENABLED=0` and `GOMAXPROCS=1`. The [raw results](docs/benchmarks.txt) cover 44 general cases. Latency, parallel and reference tests bring the total to 67 cases, with five runs each. Each column reports its median. Timing ranges show the minimum and maximum. `B/op` measures cumulative heap bytes allocated per operation. Resident memory may differ.
+Measured on December 13, 2026 on an 8-core Apple M3 running macOS 15.5 (arm64), Go 1.26.2, `CGO_ENABLED=0` and `GOMAXPROCS=1`. The [raw results](docs/benchmarks.txt) cover 44 general cases. Latency, parallel and reference tests bring the total to 67 cases, with five runs each. Each column reports its median. Timing ranges show the minimum and maximum. `B/op` measures cumulative heap bytes allocated per operation. Resident memory may differ. The [v0.1.0 comparison](docs/benchmark-v0.1.0.csv) uses fresh runs of both versions on the same machine, alternating execution order each round. Positive time reductions indicate faster processing.
+
+Several 300 ms runs varied substantially, particularly HE-AAC v1 and eight-stream decoding. The [extended AAC comparison](docs/aac-extended.csv) uses 500 ms per single-core case and 1 s per concurrent case, with five alternating runs per version. Use these alongside the full results when evaluating performance.
 
 ### Per-frame encoding and decoding
 
@@ -14,47 +30,47 @@ AAC, Opus and G.711 use 16-bit PCM test signals on warm streams. AAC uses 1,024 
 
 | Operation | Rate and channels | µs/frame (range) | PCM MB/s | B/op | allocs/op |
 |---|---|---:|---:|---:|---:|
-| AAC encode | 48 kHz mono | 21.15 (21.14–21.30) | 96.83 | 176 | 1 |
-| AAC decode | 48 kHz mono | 18.82 (18.78–18.98) | 217.65 | 4,144 | 2 |
-| AAC encode | 48 kHz stereo | 43.60 (43.50–44.31) | 93.95 | 288 | 1 |
-| AAC decode | 48 kHz stereo | 32.19 (32.14–32.77) | 127.24 | 4,144 | 2 |
-| Opus encode | 48 kHz mono | 53.99 (53.76–54.38) | 35.56 | 200 | 2 |
-| Opus decode | 48 kHz mono | 28.30 (28.23–28.44) | 67.84 | 2,048 | 1 |
-| Opus encode | 48 kHz stereo | 113.00 (112.87–113.48) | 33.98 | 376 | 2 |
-| Opus decode | 48 kHz stereo | 38.10 (38.04–38.26) | 100.79 | 4,096 | 1 |
-| PCMA encode | 8 kHz mono | 0.336 (0.334–0.338) | 952.68 | 160 | 1 |
-| PCMA decode | 8 kHz mono | 0.313 (0.312–0.314) | 1022.87 | 320 | 1 |
-| PCMA downmix, resample and encode | 48 kHz stereo → 8 kHz mono | 77.81 (77.71–78.07) | 49.35 | 160 | 1 |
-| PCMU encode | 8 kHz mono | 0.334 (0.333–0.336) | 956.99 | 160 | 1 |
-| PCMU decode | 8 kHz mono | 0.312 (0.311–0.313) | 1026.14 | 320 | 1 |
-| PCMU downmix, resample and encode | 48 kHz stereo → 8 kHz mono | 77.78 (77.71–77.99) | 49.37 | 160 | 1 |
-| G.726 decode | 8 kHz mono, 32 kbit/s | 9.76 (9.70–9.85) | 32.78 | 0 | 0 |
+| AAC encode | 48 kHz mono | 21.73 (16.03–31.00) | 94.25 | 176 | 1 |
+| AAC decode | 48 kHz mono | 19.00 (15.85–29.45) | 215.54 | 4,144 | 2 |
+| AAC encode | 48 kHz stereo | 32.62 (32.55–63.95) | 125.58 | 288 | 1 |
+| AAC decode | 48 kHz stereo | 26.08 (25.93–61.59) | 157.07 | 4,144 | 2 |
+| Opus encode | 48 kHz mono | 60.44 (54.48–121.22) | 31.77 | 200 | 2 |
+| Opus decode | 48 kHz mono | 28.74 (28.54–48.68) | 66.80 | 2,048 | 1 |
+| Opus encode | 48 kHz stereo | 127.24 (114.07–232.36) | 30.18 | 377 | 2 |
+| Opus decode | 48 kHz stereo | 39.06 (38.84–153.94) | 98.31 | 4,096 | 1 |
+| PCMA encode | 8 kHz mono | 0.343 (0.333–1.009) | 932.49 | 160 | 1 |
+| PCMA decode | 8 kHz mono | 0.326 (0.319–0.654) | 980.78 | 320 | 1 |
+| PCMA downmix, resample and encode | 48 kHz stereo → 8 kHz mono | 23.53 (23.35–53.17) | 163.17 | 160 | 1 |
+| PCMU encode | 8 kHz mono | 0.343 (0.334–0.671) | 932.86 | 160 | 1 |
+| PCMU decode | 8 kHz mono | 0.320 (0.318–0.463) | 1,001.27 | 320 | 1 |
+| PCMU downmix, resample and encode | 48 kHz stereo → 8 kHz mono | 23.43 (23.40–46.76) | 163.88 | 160 | 1 |
+| G.726 decode | 8 kHz mono, 32 kbit/s | 9.77 (9.75–18.90) | 32.75 | 0 | 0 |
 
 <details>
 <summary>AAC and Opus at other sample rates (20 cases)</summary>
 
 | Operation | Rate and channels | µs/frame (range) | PCM MB/s | B/op | allocs/op |
 |---|---|---:|---:|---:|---:|
-| AAC encode | 32 kHz mono | 25.29 (25.28–25.33) | 80.98 | 256 | 1 |
-| AAC decode | 32 kHz mono | 21.39 (21.37–21.43) | 191.46 | 4,144 | 2 |
-| AAC encode | 32 kHz stereo | 51.88 (51.74–52.67) | 78.95 | 448 | 1 |
-| AAC decode | 32 kHz stereo | 36.31 (35.80–36.98) | 112.82 | 4,144 | 2 |
-| AAC encode | 44.1 kHz mono | 22.66 (22.55–22.82) | 90.38 | 192 | 1 |
-| AAC decode | 44.1 kHz mono | 19.73 (19.63–20.01) | 207.62 | 4,144 | 2 |
-| AAC encode | 44.1 kHz stereo | 46.97 (46.90–47.15) | 87.21 | 352 | 1 |
-| AAC decode | 44.1 kHz stereo | 33.72 (33.55–33.83) | 121.48 | 4,144 | 2 |
-| AAC encode | 96 kHz mono | 14.80 (14.64–21.36) | 138.35 | 96 | 1 |
-| AAC decode | 96 kHz mono | 15.06 (15.00–20.80) | 272.01 | 4,144 | 2 |
-| AAC encode | 96 kHz stereo | 31.64 (31.60–31.67) | 129.45 | 160 | 1 |
-| AAC decode | 96 kHz stereo | 26.81 (26.60–27.01) | 152.80 | 4,144 | 2 |
-| Opus encode | 16 kHz mono | 109.20 (108.94–112.07) | 5.86 | 200 | 2 |
-| Opus decode | 16 kHz mono | 26.08 (26.01–26.14) | 24.54 | 640 | 1 |
-| Opus encode | 16 kHz stereo | 179.72 (179.43–180.22) | 7.12 | 376 | 2 |
-| Opus decode | 16 kHz stereo | 38.86 (38.74–38.95) | 32.94 | 1,280 | 1 |
-| Opus encode | 24 kHz mono | 108.74 (108.39–108.92) | 8.83 | 200 | 2 |
-| Opus decode | 24 kHz mono | 26.94 (26.85–26.96) | 35.64 | 1,024 | 1 |
-| Opus encode | 24 kHz stereo | 178.42 (178.12–178.62) | 10.76 | 376 | 2 |
-| Opus decode | 24 kHz stereo | 39.42 (39.26–39.49) | 48.71 | 2,048 | 1 |
+| AAC encode | 32 kHz mono | 23.70 (20.17–35.01) | 86.41 | 256 | 1 |
+| AAC decode | 32 kHz mono | 19.08 (18.37–38.27) | 214.70 | 4,144 | 2 |
+| AAC encode | 32 kHz stereo | 40.79 (40.58–65.27) | 100.41 | 448 | 1 |
+| AAC decode | 32 kHz stereo | 30.12 (29.55–43.62) | 136.00 | 4,144 | 2 |
+| AAC encode | 44.1 kHz mono | 17.37 (17.26–45.75) | 117.92 | 192 | 1 |
+| AAC decode | 44.1 kHz mono | 17.02 (16.78–63.06) | 240.65 | 4,144 | 2 |
+| AAC encode | 44.1 kHz stereo | 35.77 (35.61–58.90) | 114.52 | 352 | 1 |
+| AAC decode | 44.1 kHz stereo | 27.60 (27.31–41.59) | 148.39 | 4,144 | 2 |
+| AAC encode | 96 kHz mono | 10.54 (10.46–65.06) | 194.25 | 96 | 1 |
+| AAC decode | 96 kHz mono | 13.00 (12.02–33.50) | 314.98 | 4,144 | 2 |
+| AAC encode | 96 kHz stereo | 22.06 (21.96–77.88) | 185.68 | 160 | 1 |
+| AAC decode | 96 kHz stereo | 21.36 (20.52–77.73) | 191.79 | 4,144 | 2 |
+| Opus encode | 16 kHz mono | 111.06 (109.79–199.63) | 5.76 | 200 | 2 |
+| Opus decode | 16 kHz mono | 27.07 (26.19–47.39) | 23.64 | 640 | 1 |
+| Opus encode | 16 kHz stereo | 181.71 (180.73–368.16) | 7.04 | 376 | 2 |
+| Opus decode | 16 kHz stereo | 39.34 (39.20–55.34) | 32.54 | 1,280 | 1 |
+| Opus encode | 24 kHz mono | 109.72 (108.43–214.38) | 8.75 | 200 | 2 |
+| Opus decode | 24 kHz mono | 30.91 (27.10–55.90) | 31.06 | 1,024 | 1 |
+| Opus encode | 24 kHz stereo | 180.86 (178.45–386.76) | 10.62 | 376 | 2 |
+| Opus decode | 24 kHz stereo | 40.12 (39.77–85.35) | 47.86 | 2,048 | 1 |
 
 </details>
 
@@ -64,9 +80,9 @@ Each operation creates and closes one 48 kHz encoder without processing any audi
 
 | Channels | µs/op (range) | B/op | allocs/op |
 |---|---:|---:|---:|
-| 1 | 7.10 (7.01–7.19) | 78,672 | 6 |
-| 2 | 9.92 (9.75–10.24) | 121,680 | 6 |
-| 6 | 32.87 (32.67–33.38) | 397,520 | 9 |
+| 1 | 5.20 (4.97–7.17) | 60,880 | 6 |
+| 2 | 8.10 (7.96–9.92) | 103,888 | 6 |
+| 6 | 30.93 (25.27–47.09) | 331,984 | 9 |
 
 ### FLAC file conversions
 
@@ -74,12 +90,12 @@ The source is the included 48 kHz stereo speech clip of about 0.85 s. With the O
 
 | Conversion | ms/file (range) | B/op | allocs/op |
 |---|---:|---:|---:|
-| PCM → FLAC | 3.17 (3.17–3.17) | 704,383 | 75 |
-| FLAC → PCM | 1.91 (1.90–1.92) | 136,299 | 33 |
-| ADTS AAC → FLAC | 5.71 (5.66–5.80) | 837,941 | 107 |
-| FLAC → ADTS AAC | 4.65 (4.64–4.68) | 249,039 | 60 |
-| Ogg Opus → FLAC | 4.79 (4.78–4.83) | 2,162,135 | 194 |
-| FLAC → Ogg Opus | 6.40 (6.32–6.49) | 715,592 | 147 |
+| PCM → FLAC | 3.30 (3.21–6.65) | 704,384 | 75 |
+| FLAC → PCM | 1.95 (1.94–5.83) | 136,271 | 33 |
+| ADTS AAC → FLAC | 5.64 (5.49–21.29) | 837,944 | 107 |
+| FLAC → ADTS AAC | 4.06 (3.78–7.92) | 231,248 | 60 |
+| Ogg Opus → FLAC | 5.10 (4.80–9.71) | 2,162,135 | 194 |
+| FLAC → Ogg Opus | 6.71 (6.61–10.89) | 715,592 | 147 |
 
 ### AAC time per frame for one stream
 
@@ -87,11 +103,11 @@ Two processes on the same machine use `GOMAXPROCS=1` and `4` respectively. Each 
 
 | Input and mode | 1 logical CPU (µs/frame) | 4 logical CPUs (µs/frame) |
 |---|---:|---:|
-| Stereo tones, joint (default) | 43.56 | 43.71 |
-| Stereo tones, independent | 43.30 | 36.77 |
-| Stereo speech, joint (default) | 64.11 | 64.26 |
-| Stereo speech, independent | 85.95 | 57.80 |
-| 5.1 tones, default | 134.54 | 81.90 |
+| Stereo tones, joint (default) | 32.66 | 32.72 |
+| Stereo tones, independent | 32.19 | 30.08 |
+| Stereo speech, joint (default) | 40.25 | 40.03 |
+| Stereo speech, independent | 55.90 | 40.52 |
+| 5.1 tones, default | 102.64 | 72.45 |
 
 Independent coding divides the bitrate between the two channels and disables mid/side coding. Its effect depends on the input and available CPU cores. Three to six channels use parallel element processing when multiple logical CPUs are available.
 
@@ -108,24 +124,24 @@ The [parallel test](docs/aac-parallel.txt) runs a decoder per stereo stream, wit
 
 | Workload | Median | B/op | allocs/op |
 |---|---:|---:|---:|
-| AAC-LC × 1 | 31,373 frames/s | 4,144 | 2 |
-| AAC-LC × 8 | 95,920 frames/s | 4,144 | 2 |
-| AAC-LC × 32 | 90,645 frames/s | 4,144 | 2 |
-| AAC-LC × 64 | 91,853 frames/s | 4,144 | 2 |
-| HE-AAC v1 | 192.06 µs/frame | 0 | 0 |
-| HE-AAC v2 | 205.22 µs/frame | 0 | 0 |
+| AAC-LC × 1 | 32,352 frames/s | 4,144 | 2 |
+| AAC-LC × 8 | 67,690 frames/s | 4,144 | 2 |
+| AAC-LC × 32 | 96,402 frames/s | 4,144 | 2 |
+| AAC-LC × 64 | 86,814 frames/s | 4,144 | 2 |
+| HE-AAC v1 | 150.13 µs/frame | 0 | 0 |
+| HE-AAC v2 | 172.12 µs/frame | 0 | 0 |
 
 Each AAC clip below is decoded on a warm stream to a discard writer. LC uses a 41-frame speech clip. HE-AAC uses 73-frame tones. ALAC and Vorbis use the same speech input as the FLAC file tests, including file I/O.
 
 | Input and operation | ms/clip | B/op | allocs/op |
 |---|---:|---:|---:|
-| AAC-LC → PCM | 1.490 | 48 | 1 |
-| HE-AAC v1 → PCM | 14.116 | 48 | 1 |
-| HE-AAC v2 → PCM | 14.990 | 48 | 1 |
-| PCM → ALAC | 1.326 | 46,440 | 59 |
-| ALAC → PCM | 1.733 | 135,371 | 90 |
-| PCM → Vorbis | 2.498 | 48,848 | 122 |
-| Vorbis → PCM | 3.279 | 626,667 | 758 |
+| AAC-LC → PCM | 1.333 | 48 | 1 |
+| HE-AAC v1 → PCM | 11.105 | 48 | 1 |
+| HE-AAC v2 → PCM | 12.584 | 48 | 1 |
+| PCM → ALAC | 1.373 | 46,440 | 59 |
+| ALAC → PCM | 1.840 | 135,345 | 90 |
+| PCM → Vorbis | 2.772 | 48,848 | 122 |
+| Vorbis → PCM | 3.435 | 626,667 | 758 |
 
 ### Reproduce the results
 
@@ -266,7 +282,7 @@ CGO_ENABLED=1 go test -race -count=1 ./...
 bash scripts/verify-audio-examples.sh --player
 ```
 
-The race detector requires a supported platform and a C toolchain. Library builds and the audio verification script use pure Go. The [benchmarks](#benchmarks) run separately to keep playback and the race detector out of the timings.
+The race detector requires a supported platform and a C toolchain. The library and audio verification script build with CGO disabled. The [benchmarks](#benchmarks) run separately to keep playback and the race detector out of the timings.
 
 [File conversions](demo/README.en.md) · [AAC comparison with FFmpeg](docs/aac-decode-to-pcm.en.md) · [Encoder architecture](encoder/ARCHITECTURE.md) · [MP3 API](encoder/MP3_SUPPORT.md) · [License](LICENSE)
 

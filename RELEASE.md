@@ -25,7 +25,7 @@ CGO_ENABLED=0 go build -trimpath -o go-audiokit ./demo
 
 已通过 156 条人声转换路径、26 项声道检查和 [9 组 HE-AAC 参考样本](testdata/he/README.md)验证。210 次 ffplay 检查均在 SDL 虚拟音频设备上播放至结束。自动检查覆盖解码、波形、声道和时长。实际听感需要在目标设备上试听。
 
-[基准汇总 CSV](docs/benchmark-summary.csv) 收录 67 项测试，每项 5 轮。测试环境为 Apple M3、macOS 15.5、Go 1.26.2，关闭 CGO。下表为单核 48 kHz 测试音的每帧耗时中位数。CSV 按项列出 `GOMAXPROCS`、纳秒耗时、堆分配和原始文件名。空白表示该项未报告相应指标。
+[基准汇总 CSV](https://github.com/lalmax-pro/go-audiokit/blob/v0.1.0/docs/benchmark-summary.csv) 收录 67 项测试，每项 5 轮。测试环境为 Apple M3、macOS 15.5、Go 1.26.2，关闭 CGO。下表为单核 48 kHz 测试音的每帧耗时中位数。CSV 按项列出 `GOMAXPROCS`、纳秒耗时、堆分配和原始文件名。空白表示该项未报告相应指标。
 
 | 操作 | 每声道样本数 | 耗时 |
 |---|---:|---:|
