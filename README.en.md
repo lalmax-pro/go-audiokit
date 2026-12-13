@@ -24,6 +24,8 @@ Measured on December 13, 2026 on an 8-core Apple M3 running macOS 15.5 (arm64), 
 
 Several 300 ms runs varied substantially, particularly HE-AAC v1 and eight-stream decoding. The [extended AAC comparison](docs/aac-extended.csv) uses 500 ms per single-core case and 1 s per concurrent case, with five alternating runs per version. Use these alongside the full results when evaluating performance.
 
+Native Linux AMD64 results on an Intel Xeon Platinum 8573C are in the [release notes](RELEASE.en.md) and [five-run CSV](docs/aac-amd64.csv).
+
 ### Per-frame encoding and decoding
 
 AAC, Opus and G.711 use 16-bit PCM test signals on warm streams. AAC uses 1,024 samples per channel per frame. Mono AAC decodes to stereo. Opus uses 20 ms packets at the listed PCM input rate for encoding or output rate for decoding. G.711 uses 20 ms blocks. The downmix and resampling cases include encoding. G.726 uses 160-sample speech blocks from the repository. Throughput counts PCM bytes consumed or produced.
