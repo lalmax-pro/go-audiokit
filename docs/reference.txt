@@ -1,0 +1,70 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/api
+cpu: Apple M3
+BenchmarkHEAAC/v1       	    1850	    193764 ns/op	  42.28 MB/s	       0 B/op	       0 allocs/op
+BenchmarkHEAAC/v2       	    1740	    204797 ns/op	  40.00 MB/s	       0 B/op	       0 allocs/op
+BenchmarkReferenceAAC/LC         	     237	   1495985 ns/op	 112.26 MB/s	      48 B/op	       1 allocs/op
+BenchmarkReferenceAAC/HEv1       	      25	  14161990 ns/op	  42.23 MB/s	      48 B/op	       1 allocs/op
+BenchmarkReferenceAAC/HEv2       	      22	  14981955 ns/op	  39.92 MB/s	      48 B/op	       1 allocs/op
+BenchmarkContainerFiles/ALACEncode         	     268	   1322888 ns/op	   46440 B/op	      59 allocs/op
+BenchmarkContainerFiles/ALACDecode         	     189	   1845227 ns/op	  135373 B/op	      90 allocs/op
+BenchmarkContainerFiles/VorbisEncode       	     142	   2498397 ns/op	   48848 B/op	     122 allocs/op
+BenchmarkContainerFiles/VorbisDecode       	     102	   3360800 ns/op	  626667 B/op	     758 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/api
+cpu: Apple M3
+BenchmarkHEAAC/v1       	    1740	    189944 ns/op	  43.13 MB/s	       0 B/op	       0 allocs/op
+BenchmarkHEAAC/v2       	    1754	    204194 ns/op	  40.12 MB/s	       0 B/op	       0 allocs/op
+BenchmarkReferenceAAC/LC         	     238	   1489599 ns/op	 112.74 MB/s	      48 B/op	       1 allocs/op
+BenchmarkReferenceAAC/HEv1       	      25	  14059270 ns/op	  42.54 MB/s	      48 B/op	       1 allocs/op
+BenchmarkReferenceAAC/HEv2       	      22	  14979775 ns/op	  39.92 MB/s	      48 B/op	       1 allocs/op
+BenchmarkContainerFiles/ALACEncode         	     268	   1321084 ns/op	   46440 B/op	      59 allocs/op
+BenchmarkContainerFiles/ALACDecode         	     206	   1732614 ns/op	  135370 B/op	      90 allocs/op
+BenchmarkContainerFiles/VorbisEncode       	     144	   2471457 ns/op	   48848 B/op	     122 allocs/op
+BenchmarkContainerFiles/VorbisDecode       	     100	   3340705 ns/op	  626667 B/op	     758 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/api
+cpu: Apple M3
+BenchmarkHEAAC/v1       	    1851	    192058 ns/op	  42.65 MB/s	       0 B/op	       0 allocs/op
+BenchmarkHEAAC/v2       	    1746	    205217 ns/op	  39.92 MB/s	       0 B/op	       0 allocs/op
+BenchmarkReferenceAAC/LC         	     240	   1486125 ns/op	 113.00 MB/s	      48 B/op	       1 allocs/op
+BenchmarkReferenceAAC/HEv1       	      25	  14115787 ns/op	  42.37 MB/s	      48 B/op	       1 allocs/op
+BenchmarkReferenceAAC/HEv2       	      22	  14990494 ns/op	  39.89 MB/s	      48 B/op	       1 allocs/op
+BenchmarkContainerFiles/ALACEncode         	     268	   1325972 ns/op	   46441 B/op	      59 allocs/op
+BenchmarkContainerFiles/ALACDecode         	     207	   1726484 ns/op	  135371 B/op	      90 allocs/op
+BenchmarkContainerFiles/VorbisEncode       	     142	   2508734 ns/op	   48848 B/op	     122 allocs/op
+BenchmarkContainerFiles/VorbisDecode       	     100	   3259006 ns/op	  626667 B/op	     758 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/api
+cpu: Apple M3
+BenchmarkHEAAC/v1       	    1582	    190854 ns/op	  42.92 MB/s	       0 B/op	       0 allocs/op
+BenchmarkHEAAC/v2       	    1741	    205325 ns/op	  39.90 MB/s	       0 B/op	       0 allocs/op
+BenchmarkReferenceAAC/LC         	     241	   1489558 ns/op	 112.74 MB/s	      48 B/op	       1 allocs/op
+BenchmarkReferenceAAC/HEv1       	      25	  14000588 ns/op	  42.71 MB/s	      48 B/op	       1 allocs/op
+BenchmarkReferenceAAC/HEv2       	      22	  15291430 ns/op	  39.11 MB/s	      48 B/op	       1 allocs/op
+BenchmarkContainerFiles/ALACEncode         	     264	   1337004 ns/op	   46440 B/op	      59 allocs/op
+BenchmarkContainerFiles/ALACDecode         	     205	   1734383 ns/op	  135371 B/op	      90 allocs/op
+BenchmarkContainerFiles/VorbisEncode       	     142	   2489919 ns/op	   48848 B/op	     122 allocs/op
+BenchmarkContainerFiles/VorbisDecode       	     100	   3279408 ns/op	  626667 B/op	     758 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/api
+cpu: Apple M3
+BenchmarkHEAAC/v1       	    1845	    203818 ns/op	  40.19 MB/s	       0 B/op	       0 allocs/op
+BenchmarkHEAAC/v2       	    1716	    207991 ns/op	  39.39 MB/s	       0 B/op	       0 allocs/op
+BenchmarkReferenceAAC/LC         	     240	   1488926 ns/op	 112.79 MB/s	      48 B/op	       1 allocs/op
+BenchmarkReferenceAAC/HEv1       	      24	  14279960 ns/op	  41.88 MB/s	      48 B/op	       1 allocs/op
+BenchmarkReferenceAAC/HEv2       	      22	  15009114 ns/op	  39.84 MB/s	      48 B/op	       1 allocs/op
+BenchmarkContainerFiles/ALACEncode         	     271	   1359749 ns/op	   46440 B/op	      59 allocs/op
+BenchmarkContainerFiles/ALACDecode         	     205	   1732901 ns/op	  135345 B/op	      90 allocs/op
+BenchmarkContainerFiles/VorbisEncode       	     141	   2521767 ns/op	   48886 B/op	     122 allocs/op
+BenchmarkContainerFiles/VorbisDecode       	     100	   3251405 ns/op	  626667 B/op	     758 allocs/op
+PASS

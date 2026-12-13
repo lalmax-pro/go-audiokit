@@ -1,0 +1,7 @@
+# Protect binary G.726 regression fixtures from line-ending conversion.
+g726/testdata/*.g726 binary
+g726/testdata/*.pcm binary
+
+# Protect committed audio examples from line-ending conversion.
+testdata/audio/voice-* binary
+testdata/he/*.adts binary

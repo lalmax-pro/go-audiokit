@@ -1,0 +1,320 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/api
+cpu: Apple M3
+BenchmarkCodecs/AACEncode/Mono         	   16808	     21300 ns/op	  96.15 MB/s	     176 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Mono         	   19179	     18777 ns/op	 218.14 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Mono/32000Hz 	   14218	     25329 ns/op	  80.86 MB/s	     256 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Mono/32000Hz 	   16876	     21374 ns/op	 191.63 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Mono/44100Hz 	   15880	     22661 ns/op	  90.38 MB/s	     192 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Mono/44100Hz 	   18262	     19906 ns/op	 205.77 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Mono/96000Hz 	   17816	     21361 ns/op	  95.87 MB/s	      96 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Mono/96000Hz 	   23792	     15003 ns/op	 273.02 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Stereo       	    8294	     43553 ns/op	  94.05 MB/s	     288 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Stereo       	   10000	     32190 ns/op	 127.24 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Stereo/32000Hz         	    6922	     51866 ns/op	  78.97 MB/s	     448 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Stereo/32000Hz         	   10000	     35923 ns/op	 114.02 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Stereo/44100Hz         	    7682	     46956 ns/op	  87.23 MB/s	     352 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Stereo/44100Hz         	   10000	     33669 ns/op	 121.66 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Stereo/96000Hz         	   10000	     31641 ns/op	 129.45 MB/s	     160 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Stereo/96000Hz         	   13428	     26807 ns/op	 152.80 MB/s	    4144 B/op	       2 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/api
+cpu: Apple M3
+BenchmarkCodecs/OpusEncode/Mono         	    6346	     54379 ns/op	  35.31 MB/s	     200 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Mono         	   12642	     28444 ns/op	  67.50 MB/s	    2048 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Mono/16000Hz 	    3303	    112066 ns/op	   5.71 MB/s	     200 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Mono/16000Hz 	   13788	     26106 ns/op	  24.52 MB/s	     640 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Mono/24000Hz 	    3294	    108754 ns/op	   8.83 MB/s	     200 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Mono/24000Hz 	   13407	     26846 ns/op	  35.76 MB/s	    1024 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Stereo       	    3070	    112995 ns/op	  33.98 MB/s	     376 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Stereo       	    9555	     38098 ns/op	 100.79 MB/s	    4096 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Stereo/16000Hz         	    2004	    179429 ns/op	   7.13 MB/s	     376 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Stereo/16000Hz         	    9304	     38860 ns/op	  32.94 MB/s	    1280 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Stereo/24000Hz         	    2000	    178212 ns/op	  10.77 MB/s	     376 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Stereo/24000Hz         	    9240	     39362 ns/op	  48.78 MB/s	    2048 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/api
+cpu: Apple M3
+BenchmarkG711/pcma/Encode         	 1000000	       335.7 ns/op	 953.24 MB/s	     160 B/op	       1 allocs/op
+BenchmarkG711/pcma/DownmixResampleEncode         	    4621	     78020 ns/op	  49.22 MB/s	     160 B/op	       1 allocs/op
+BenchmarkG711/pcma/Decode                        	 1000000	       313.9 ns/op	1019.30 MB/s	     320 B/op	       1 allocs/op
+BenchmarkG711/pcmu/Encode                        	 1000000	       334.4 ns/op	 956.99 MB/s	     160 B/op	       1 allocs/op
+BenchmarkG711/pcmu/DownmixResampleEncode         	    4610	     77707 ns/op	  49.42 MB/s	     160 B/op	       1 allocs/op
+BenchmarkG711/pcmu/Decode                        	 1000000	       312.2 ns/op	1024.99 MB/s	     320 B/op	       1 allocs/op
+BenchmarkFLACFiles/PCMToFLAC                     	     100	   3169175 ns/op	  704438 B/op	      75 allocs/op
+BenchmarkFLACFiles/FLACToPCM                     	     186	   1919436 ns/op	  136271 B/op	      33 allocs/op
+BenchmarkFLACFiles/AACToFLAC                     	      63	   5782411 ns/op	  837941 B/op	     107 allocs/op
+BenchmarkFLACFiles/FLACToAAC                     	      75	   4674487 ns/op	  249039 B/op	      60 allocs/op
+BenchmarkFLACFiles/OggOpusToFLAC                 	      70	   4792407 ns/op	 2162135 B/op	     194 allocs/op
+BenchmarkFLACFiles/FLACToOggOpus                 	      55	   6322639 ns/op	  715592 B/op	     147 allocs/op
+BenchmarkAACOpenClose/1ch                        	   51202	      7096 ns/op	   78672 B/op	       6 allocs/op
+BenchmarkAACOpenClose/2ch                        	   37156	      9924 ns/op	  121680 B/op	       6 allocs/op
+BenchmarkAACOpenClose/6ch                        	   10000	     32784 ns/op	  397520 B/op	       9 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/g726
+cpu: Apple M3
+BenchmarkVoiceDecode32k 	   35191	      9845 ns/op	  32.50 MB/s	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/api
+cpu: Apple M3
+BenchmarkCodecs/AACEncode/Mono         	   16989	     21139 ns/op	  96.88 MB/s	     176 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Mono         	   19096	     18857 ns/op	 217.22 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Mono/32000Hz 	   14245	     25310 ns/op	  80.92 MB/s	     256 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Mono/32000Hz 	   16810	     21394 ns/op	 191.46 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Mono/44100Hz 	   15777	     22806 ns/op	  89.80 MB/s	     192 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Mono/44100Hz 	   18200	     20008 ns/op	 204.72 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Mono/96000Hz 	   24189	     14803 ns/op	 138.35 MB/s	      96 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Mono/96000Hz 	   23667	     20801 ns/op	 196.91 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Stereo       	    8298	     43717 ns/op	  93.69 MB/s	     288 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Stereo       	   10000	     32772 ns/op	 124.99 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Stereo/32000Hz         	    6812	     52670 ns/op	  77.77 MB/s	     448 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Stereo/32000Hz         	    9968	     36983 ns/op	 110.75 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Stereo/44100Hz         	    7659	     47154 ns/op	  86.86 MB/s	     352 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Stereo/44100Hz         	   10000	     33832 ns/op	 121.07 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Stereo/96000Hz         	   10000	     31598 ns/op	 129.63 MB/s	     160 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Stereo/96000Hz         	   13392	     26847 ns/op	 152.57 MB/s	    4144 B/op	       2 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/api
+cpu: Apple M3
+BenchmarkCodecs/OpusEncode/Mono         	    6525	     53939 ns/op	  35.60 MB/s	     200 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Mono         	   12744	     28230 ns/op	  68.01 MB/s	    2048 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Mono/16000Hz 	    3298	    108936 ns/op	   5.87 MB/s	     200 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Mono/16000Hz 	   13848	     26012 ns/op	  24.60 MB/s	     640 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Mono/24000Hz 	    3289	    108385 ns/op	   8.86 MB/s	     200 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Mono/24000Hz 	   13347	     26943 ns/op	  35.63 MB/s	    1024 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Stereo       	    3054	    113480 ns/op	  33.84 MB/s	     376 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Stereo       	    8817	     38257 ns/op	 100.37 MB/s	    4096 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Stereo/16000Hz         	    1956	    179832 ns/op	   7.12 MB/s	     376 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Stereo/16000Hz         	    9252	     38903 ns/op	  32.90 MB/s	    1280 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Stereo/24000Hz         	    2013	    178419 ns/op	  10.76 MB/s	     376 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Stereo/24000Hz         	    9237	     39416 ns/op	  48.71 MB/s	    2048 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/api
+cpu: Apple M3
+BenchmarkG711/pcma/Encode         	 1000000	       335.9 ns/op	 952.68 MB/s	     160 B/op	       1 allocs/op
+BenchmarkG711/pcma/DownmixResampleEncode         	    4634	     77706 ns/op	  49.42 MB/s	     160 B/op	       1 allocs/op
+BenchmarkG711/pcma/Decode                        	 1000000	       312.8 ns/op	1022.87 MB/s	     320 B/op	       1 allocs/op
+BenchmarkG711/pcmu/Encode                        	 1000000	       334.0 ns/op	 958.22 MB/s	     160 B/op	       1 allocs/op
+BenchmarkG711/pcmu/DownmixResampleEncode         	    4647	     77722 ns/op	  49.41 MB/s	     160 B/op	       1 allocs/op
+BenchmarkG711/pcmu/Decode                        	 1000000	       311.8 ns/op	1026.14 MB/s	     320 B/op	       1 allocs/op
+BenchmarkFLACFiles/PCMToFLAC                     	     100	   3166683 ns/op	  704381 B/op	      75 allocs/op
+BenchmarkFLACFiles/FLACToPCM                     	     186	   1921498 ns/op	  136300 B/op	      33 allocs/op
+BenchmarkFLACFiles/AACToFLAC                     	      62	   5802498 ns/op	  837940 B/op	     107 allocs/op
+BenchmarkFLACFiles/FLACToAAC                     	      74	   4684612 ns/op	  249040 B/op	      60 allocs/op
+BenchmarkFLACFiles/OggOpusToFLAC                 	      70	   4832635 ns/op	 2162135 B/op	     194 allocs/op
+BenchmarkFLACFiles/FLACToOggOpus                 	      51	   6400395 ns/op	  715592 B/op	     147 allocs/op
+BenchmarkAACOpenClose/1ch                        	   51314	      7187 ns/op	   78672 B/op	       6 allocs/op
+BenchmarkAACOpenClose/2ch                        	   35420	     10242 ns/op	  121680 B/op	       6 allocs/op
+BenchmarkAACOpenClose/6ch                        	   10000	     33200 ns/op	  397520 B/op	       9 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/g726
+cpu: Apple M3
+BenchmarkVoiceDecode32k 	   36106	      9764 ns/op	  32.77 MB/s	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/api
+cpu: Apple M3
+BenchmarkCodecs/AACEncode/Mono         	   17023	     21151 ns/op	  96.83 MB/s	     176 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Mono         	   19143	     18778 ns/op	 218.13 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Mono/32000Hz 	   14250	     25290 ns/op	  80.98 MB/s	     256 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Mono/32000Hz 	   16784	     21425 ns/op	 191.18 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Mono/44100Hz 	   15924	     22611 ns/op	  90.57 MB/s	     192 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Mono/44100Hz 	   18282	     19636 ns/op	 208.59 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Mono/96000Hz 	   24434	     14710 ns/op	 139.23 MB/s	      96 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Mono/96000Hz 	   23845	     15058 ns/op	 272.01 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Stereo       	    8238	     43598 ns/op	  93.95 MB/s	     288 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Stereo       	   10000	     32144 ns/op	 127.43 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Stereo/32000Hz         	    6934	     51741 ns/op	  79.16 MB/s	     448 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Stereo/32000Hz         	   10000	     35800 ns/op	 114.41 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Stereo/44100Hz         	    7694	     46902 ns/op	  87.33 MB/s	     352 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Stereo/44100Hz         	   10000	     33549 ns/op	 122.09 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Stereo/96000Hz         	   10000	     31598 ns/op	 129.63 MB/s	     160 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Stereo/96000Hz         	   13323	     27012 ns/op	 151.64 MB/s	    4144 B/op	       2 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/api
+cpu: Apple M3
+BenchmarkCodecs/OpusEncode/Mono         	    6508	     53988 ns/op	  35.56 MB/s	     200 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Mono         	   12717	     28303 ns/op	  67.84 MB/s	    2048 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Mono/16000Hz 	    3279	    109059 ns/op	   5.87 MB/s	     200 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Mono/16000Hz 	   13831	     26080 ns/op	  24.54 MB/s	     640 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Mono/24000Hz 	    3289	    108744 ns/op	   8.83 MB/s	     200 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Mono/24000Hz 	   13356	     26938 ns/op	  35.64 MB/s	    1024 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Stereo       	    3054	    112955 ns/op	  34.00 MB/s	     376 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Stereo       	    9520	     38135 ns/op	 100.69 MB/s	    4096 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Stereo/16000Hz         	    1990	    179717 ns/op	   7.12 MB/s	     376 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Stereo/16000Hz         	    9243	     38804 ns/op	  32.99 MB/s	    1280 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Stereo/24000Hz         	    2005	    178524 ns/op	  10.75 MB/s	     376 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Stereo/24000Hz         	    9128	     39418 ns/op	  48.71 MB/s	    2048 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/api
+cpu: Apple M3
+BenchmarkG711/pcma/Encode         	 1000000	       333.9 ns/op	 958.29 MB/s	     160 B/op	       1 allocs/op
+BenchmarkG711/pcma/DownmixResampleEncode         	    4615	     77806 ns/op	  49.35 MB/s	     160 B/op	       1 allocs/op
+BenchmarkG711/pcma/Decode                        	 1000000	       312.6 ns/op	1023.83 MB/s	     320 B/op	       1 allocs/op
+BenchmarkG711/pcmu/Encode                        	 1000000	       335.0 ns/op	 955.11 MB/s	     160 B/op	       1 allocs/op
+BenchmarkG711/pcmu/DownmixResampleEncode         	    4608	     77884 ns/op	  49.30 MB/s	     160 B/op	       1 allocs/op
+BenchmarkG711/pcmu/Decode                        	 1000000	       311.0 ns/op	1029.04 MB/s	     320 B/op	       1 allocs/op
+BenchmarkFLACFiles/PCMToFLAC                     	     100	   3166513 ns/op	  704383 B/op	      75 allocs/op
+BenchmarkFLACFiles/FLACToPCM                     	     187	   1914122 ns/op	  136268 B/op	      33 allocs/op
+BenchmarkFLACFiles/AACToFLAC                     	      62	   5708727 ns/op	  837942 B/op	     107 allocs/op
+BenchmarkFLACFiles/FLACToAAC                     	      73	   4637910 ns/op	  249035 B/op	      60 allocs/op
+BenchmarkFLACFiles/OggOpusToFLAC                 	      72	   4806973 ns/op	 2162135 B/op	     194 allocs/op
+BenchmarkFLACFiles/FLACToOggOpus                 	      54	   6491858 ns/op	  715592 B/op	     147 allocs/op
+BenchmarkAACOpenClose/1ch                        	   50756	      7067 ns/op	   78672 B/op	       6 allocs/op
+BenchmarkAACOpenClose/2ch                        	   36900	      9835 ns/op	  121680 B/op	       6 allocs/op
+BenchmarkAACOpenClose/6ch                        	   10000	     32666 ns/op	  397520 B/op	       9 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/g726
+cpu: Apple M3
+BenchmarkVoiceDecode32k 	   36530	      9699 ns/op	  32.99 MB/s	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/api
+cpu: Apple M3
+BenchmarkCodecs/AACEncode/Mono         	   16975	     21221 ns/op	  96.51 MB/s	     176 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Mono         	   18932	     18979 ns/op	 215.81 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Mono/32000Hz 	   14244	     25290 ns/op	  80.98 MB/s	     256 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Mono/32000Hz 	   16848	     21365 ns/op	 191.72 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Mono/44100Hz 	   15956	     22551 ns/op	  90.82 MB/s	     192 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Mono/44100Hz 	   18234	     19728 ns/op	 207.62 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Mono/96000Hz 	   24594	     14635 ns/op	 139.94 MB/s	      96 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Mono/96000Hz 	   23846	     15015 ns/op	 272.79 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Stereo       	    8254	     43495 ns/op	  94.17 MB/s	     288 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Stereo       	   10000	     32169 ns/op	 127.33 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Stereo/32000Hz         	    6939	     51884 ns/op	  78.95 MB/s	     448 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Stereo/32000Hz         	   10000	     36306 ns/op	 112.82 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Stereo/44100Hz         	    7696	     47061 ns/op	  87.04 MB/s	     352 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Stereo/44100Hz         	   10000	     33717 ns/op	 121.48 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Stereo/96000Hz         	   10000	     31674 ns/op	 129.32 MB/s	     160 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Stereo/96000Hz         	   13483	     26656 ns/op	 153.66 MB/s	    4144 B/op	       2 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/api
+cpu: Apple M3
+BenchmarkCodecs/OpusEncode/Mono         	    6518	     53757 ns/op	  35.72 MB/s	     200 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Mono         	   12708	     28310 ns/op	  67.82 MB/s	    2048 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Mono/16000Hz 	    3306	    109198 ns/op	   5.86 MB/s	     200 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Mono/16000Hz 	   13767	     26143 ns/op	  24.48 MB/s	     640 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Mono/24000Hz 	    3309	    108616 ns/op	   8.84 MB/s	     200 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Mono/24000Hz 	   13360	     26902 ns/op	  35.68 MB/s	    1024 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Stereo       	    3105	    112866 ns/op	  34.02 MB/s	     376 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Stereo       	    9572	     38061 ns/op	 100.89 MB/s	    4096 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Stereo/16000Hz         	    1982	    180219 ns/op	   7.10 MB/s	     376 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Stereo/16000Hz         	    9288	     38953 ns/op	  32.86 MB/s	    1280 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Stereo/24000Hz         	    2004	    178623 ns/op	  10.75 MB/s	     376 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Stereo/24000Hz         	    9268	     39488 ns/op	  48.62 MB/s	    2048 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/api
+cpu: Apple M3
+BenchmarkG711/pcma/Encode         	 1000000	       336.8 ns/op	 950.20 MB/s	     160 B/op	       1 allocs/op
+BenchmarkG711/pcma/DownmixResampleEncode         	    4634	     77735 ns/op	  49.40 MB/s	     160 B/op	       1 allocs/op
+BenchmarkG711/pcma/Decode                        	 1000000	       313.1 ns/op	1022.09 MB/s	     320 B/op	       1 allocs/op
+BenchmarkG711/pcmu/Encode                        	 1000000	       335.7 ns/op	 953.28 MB/s	     160 B/op	       1 allocs/op
+BenchmarkG711/pcmu/DownmixResampleEncode         	    4620	     77991 ns/op	  49.24 MB/s	     160 B/op	       1 allocs/op
+BenchmarkG711/pcmu/Decode                        	 1000000	       312.7 ns/op	1023.51 MB/s	     320 B/op	       1 allocs/op
+BenchmarkFLACFiles/PCMToFLAC                     	     100	   3170500 ns/op	  704378 B/op	      75 allocs/op
+BenchmarkFLACFiles/FLACToPCM                     	     188	   1907071 ns/op	  136299 B/op	      33 allocs/op
+BenchmarkFLACFiles/AACToFLAC                     	      63	   5686255 ns/op	  837941 B/op	     107 allocs/op
+BenchmarkFLACFiles/FLACToAAC                     	      75	   4642512 ns/op	  249035 B/op	      60 allocs/op
+BenchmarkFLACFiles/OggOpusToFLAC                 	      72	   4782289 ns/op	 2162135 B/op	     194 allocs/op
+BenchmarkFLACFiles/FLACToOggOpus                 	      54	   6395412 ns/op	  715592 B/op	     147 allocs/op
+BenchmarkAACOpenClose/1ch                        	   52273	      7005 ns/op	   78672 B/op	       6 allocs/op
+BenchmarkAACOpenClose/2ch                        	   36777	      9752 ns/op	  121680 B/op	       6 allocs/op
+BenchmarkAACOpenClose/6ch                        	   10000	     33377 ns/op	  397520 B/op	       9 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/g726
+cpu: Apple M3
+BenchmarkVoiceDecode32k 	   36222	      9762 ns/op	  32.78 MB/s	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/api
+cpu: Apple M3
+BenchmarkCodecs/AACEncode/Mono         	   17024	     21139 ns/op	  96.88 MB/s	     176 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Mono         	   19136	     18819 ns/op	 217.65 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Mono/32000Hz 	   14251	     25280 ns/op	  81.01 MB/s	     256 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Mono/32000Hz 	   16801	     21401 ns/op	 191.39 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Mono/44100Hz 	   15733	     22815 ns/op	  89.76 MB/s	     192 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Mono/44100Hz 	   18380	     19629 ns/op	 208.67 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Mono/96000Hz 	   24433	     14974 ns/op	 136.77 MB/s	      96 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Mono/96000Hz 	   21280	     15957 ns/op	 256.68 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Stereo       	    8096	     44307 ns/op	  92.45 MB/s	     288 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Stereo       	   10000	     32288 ns/op	 126.86 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Stereo/32000Hz         	    6943	     51923 ns/op	  78.89 MB/s	     448 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Stereo/32000Hz         	   10000	     36311 ns/op	 112.80 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Stereo/44100Hz         	    7700	     46966 ns/op	  87.21 MB/s	     352 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Stereo/44100Hz         	   10000	     33768 ns/op	 121.30 MB/s	    4144 B/op	       2 allocs/op
+BenchmarkCodecs/AACEncode/Stereo/96000Hz         	   10000	     31666 ns/op	 129.35 MB/s	     160 B/op	       1 allocs/op
+BenchmarkCodecs/AACDecode/Stereo/96000Hz         	   13542	     26602 ns/op	 153.97 MB/s	    4144 B/op	       2 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/api
+cpu: Apple M3
+BenchmarkCodecs/OpusEncode/Mono         	    6373	     54218 ns/op	  35.41 MB/s	     200 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Mono         	   12712	     28302 ns/op	  67.84 MB/s	    2048 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Mono/16000Hz 	    3302	    109367 ns/op	   5.85 MB/s	     200 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Mono/16000Hz 	   13808	     26045 ns/op	  24.57 MB/s	     640 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Mono/24000Hz 	    3291	    108917 ns/op	   8.81 MB/s	     200 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Mono/24000Hz 	   13344	     26963 ns/op	  35.60 MB/s	    1024 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Stereo       	    3078	    113162 ns/op	  33.93 MB/s	     376 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Stereo       	    9452	     38043 ns/op	 100.94 MB/s	    4096 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Stereo/16000Hz         	    2000	    179544 ns/op	   7.13 MB/s	     376 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Stereo/16000Hz         	    9314	     38744 ns/op	  33.04 MB/s	    1280 B/op	       1 allocs/op
+BenchmarkCodecs/OpusEncode/Stereo/24000Hz         	    2010	    178116 ns/op	  10.78 MB/s	     376 B/op	       2 allocs/op
+BenchmarkCodecs/OpusDecode/Stereo/24000Hz         	    9224	     39259 ns/op	  48.91 MB/s	    2048 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/api
+cpu: Apple M3
+BenchmarkG711/pcma/Encode         	 1000000	       338.3 ns/op	 945.97 MB/s	     160 B/op	       1 allocs/op
+BenchmarkG711/pcma/DownmixResampleEncode         	    4520	     78074 ns/op	  49.18 MB/s	     160 B/op	       1 allocs/op
+BenchmarkG711/pcma/Decode                        	 1000000	       311.6 ns/op	1026.83 MB/s	     320 B/op	       1 allocs/op
+BenchmarkG711/pcmu/Encode                        	 1000000	       333.4 ns/op	 959.85 MB/s	     160 B/op	       1 allocs/op
+BenchmarkG711/pcmu/DownmixResampleEncode         	    4632	     77783 ns/op	  49.37 MB/s	     160 B/op	       1 allocs/op
+BenchmarkG711/pcmu/Decode                        	 1000000	       311.3 ns/op	1028.00 MB/s	     320 B/op	       1 allocs/op
+BenchmarkFLACFiles/PCMToFLAC                     	     100	   3171735 ns/op	  704384 B/op	      75 allocs/op
+BenchmarkFLACFiles/FLACToPCM                     	     189	   1902675 ns/op	  136299 B/op	      33 allocs/op
+BenchmarkFLACFiles/AACToFLAC                     	      62	   5663710 ns/op	  837944 B/op	     107 allocs/op
+BenchmarkFLACFiles/FLACToAAC                     	      74	   4651978 ns/op	  249039 B/op	      60 allocs/op
+BenchmarkFLACFiles/OggOpusToFLAC                 	      72	   4775730 ns/op	 2162135 B/op	     194 allocs/op
+BenchmarkFLACFiles/FLACToOggOpus                 	      54	   6428050 ns/op	  715592 B/op	     147 allocs/op
+BenchmarkAACOpenClose/1ch                        	   51202	      7118 ns/op	   78672 B/op	       6 allocs/op
+BenchmarkAACOpenClose/2ch                        	   36573	     10051 ns/op	  121680 B/op	       6 allocs/op
+BenchmarkAACOpenClose/6ch                        	   10000	     32872 ns/op	  397520 B/op	       9 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/lalmax-pro/go-audiokit/g726
+cpu: Apple M3
+BenchmarkVoiceDecode32k 	   36297	      9732 ns/op	  32.88 MB/s	       0 B/op	       0 allocs/op
+PASS
