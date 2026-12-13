@@ -56,7 +56,7 @@ type elementEncoder struct {
 	err       error
 	primed    bool
 	fft       [FrameLen / 2]complex128
-	block     [FrameLen * 2]float64
+	current   int // index of the middle frame in the three-slot PCM ring
 }
 
 // Encoder holds the lookahead and filter state for one PCM stream.
@@ -108,7 +108,7 @@ func (e *Encoder) AppendFrame(dst, pcm []byte) ([]byte, error) {
 		p := &e.parts[i]
 		for c := range p.lanes {
 			offset := 2 * (int(p.layout.slot) + c)
-			samples := p.lanes[c].incoming[:]
+			samples := p.lanes[c].pcm[(p.current+1)%3][:]
 			for j := range samples {
 				samples[j] = float64(int16(binary.LittleEndian.Uint16(pcm[offset:])))
 				offset += 2 * int(e.channels)
@@ -127,7 +127,7 @@ func (p *elementEncoder) encode(drain bool) {
 	if drain {
 		if p.primed {
 			for i := range p.lanes {
-				clear(p.lanes[i].incoming[:])
+				clear(p.lanes[i].pcm[(p.current+1)%3][:])
 			}
 			p.encodeBlock()
 			if p.err == nil {
@@ -137,9 +137,7 @@ func (p *elementEncoder) encode(drain bool) {
 		return
 	}
 	if !p.primed {
-		for i := range p.lanes {
-			p.lanes[i].current = p.lanes[i].incoming
-		}
+		p.current = (p.current + 1) % 3
 		p.primed = true
 		return
 	}

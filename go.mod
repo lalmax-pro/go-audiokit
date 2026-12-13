@@ -9,9 +9,7 @@ require (
 	github.com/thesyncim/gopus v0.1.2
 	github.com/tphakala/go-flac v1.1.0
 	github.com/tphakala/go-wav v1.1.2
+	golang.org/x/sys v0.49.0
 )
 
-require (
-	github.com/tphakala/simd v1.8.0 // indirect
-	golang.org/x/sys v0.49.0 // indirect
-)
+require github.com/tphakala/simd v1.8.0 // indirect

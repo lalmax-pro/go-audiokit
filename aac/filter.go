@@ -52,13 +52,9 @@ type synthesis struct {
 
 // Unfold the DCT-IV with the MDCT's two symmetries. The coefficients
 // use the AAC scale, with PCM expressed in signed 16-bit units.
-func (s *synthesis) add(dst, coeff, left, right []float64) {
-	n := len(coeff)
-	p := longMDCT
-	if n == 128 {
-		p = shortMDCT
-	}
-	p.Cosine(coeff, coeff, s.fft[:])
+func (s *synthesis) addShort(dst, coeff, left, right []float64) {
+	const n = FrameLen / 8
+	shortMDCT.Cosine(coeff, coeff, s.fft[:])
 	h := n / 2
 	scale := 1 / float64(n)
 	for i := range h {
@@ -82,15 +78,19 @@ var transition = func() (a [2][]float64) {
 }()
 
 func (s *synthesis) render(ch *channelData, state *overlap) []float64 {
-	clear(s.block[:])
 	if ch.info.seq == shortWindow {
+		clear(s.block[:])
 		for i := range 8 {
 			prev := ch.info.shape
 			if i == 0 {
 				prev = state.shape
 			}
-			s.add(s.block[448+128*i:], ch.spec[128*i:128*(i+1)], smallWindow[prev], smallWindow[ch.info.shape])
+			s.addShort(s.block[448+128*i:], ch.spec[128*i:128*(i+1)], smallWindow[prev], smallWindow[ch.info.shape])
 		}
+		for i, v := range state.tail {
+			s.block[i] += v
+		}
+		copy(state.tail[:], s.block[FrameLen:])
 	} else {
 		left, right := largeWindow[state.shape], largeWindow[ch.info.shape]
 		if ch.info.seq == stopWindow {
@@ -99,12 +99,19 @@ func (s *synthesis) render(ch *channelData, state *overlap) []float64 {
 		if ch.info.seq == startWindow {
 			right = transition[ch.info.shape]
 		}
-		s.add(s.block[:], ch.spec[:], left, right)
+		// Long windows do not overlap within a frame. Consume each pair
+		// of old tail samples before writing the next pair in its place.
+		longMDCT.Cosine(ch.spec[:], ch.spec[:], s.fft[:])
+		const h = FrameLen / 2
+		for i := range h {
+			j := FrameLen - 1 - i
+			a, b := ch.spec[h+i]/FrameLen, -ch.spec[h-1-i]/FrameLen
+			s.block[i] = state.tail[i] + float64(a*left[i])
+			s.block[j] = state.tail[j] - float64(a*left[j])
+			state.tail[i] = b * right[j]
+			state.tail[j] = b * right[i]
+		}
 	}
-	for i, v := range state.tail {
-		s.block[i] += v
-	}
-	copy(state.tail[:], s.block[FrameLen:])
 	state.shape = ch.info.shape
 	return s.block[:FrameLen]
 }

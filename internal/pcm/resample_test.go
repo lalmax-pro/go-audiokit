@@ -2,6 +2,7 @@ package pcm
 
 import (
 	"math"
+	"slices"
 	"testing"
 )
 
@@ -29,5 +30,31 @@ func TestDownsamplingFiltersAboveNyquist(t *testing.T) {
 	}
 	if pass, stop := rms(10000), rms(30000); pass < 8000 || stop > 80 {
 		t.Fatalf("10/30 kHz RMS = %g/%g, want a preserved passband and at least 40 dB stopband attenuation", pass, stop)
+	}
+}
+
+func TestMonoWindowsMatchSingleOutputs(t *testing.T) {
+	for _, ratio := range []int64{2, 3, 4, 6, 12} {
+		const frames = 4099
+		samples := make([]int16, frames)
+		for i := range samples {
+			samples[i] = int16(111*i*i - 31*i)
+		}
+		convert := func(chunk int) []int16 {
+			r := newResampler(8000*ratio, 8000, 1)
+			var out []int16
+			for start := 0; start < frames; start += chunk {
+				end := min(start+chunk, frames)
+				r.samples = append(r.samples, samples[start:end]...)
+				out = r.appendOutput(out, int64(end), int64(end)/ratio, false)
+			}
+			return r.appendOutput(out, frames, (frames+ratio/2)/ratio, true)
+		}
+		want := convert(1)
+		for _, step := range []int{23, 97, 960, frames} {
+			if got := convert(step); !slices.Equal(got, want) {
+				t.Fatalf("ratio=%d chunk=%d: batched PCM differs from single-frame output", ratio, step)
+			}
+		}
 	}
 }

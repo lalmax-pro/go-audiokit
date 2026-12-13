@@ -72,6 +72,20 @@ func (r *resampler) appendOutput(out []int16, inputFrames, outputFrames int64, f
 	taps := 2 * r.radius
 	for r.outputFrames < outputFrames {
 		first := r.position - r.radius + 1
+		// Integer downsampling reuses one phase (e.g. 48 kHz to 8 kHz
+		// for G.711). Accumulate four complete mono windows together.
+		// Leave both zero-padded edges to the general streaming path.
+		if r.phases == 1 && r.channels == 1 && first >= r.start && outputFrames-r.outputFrames >= 4 {
+			step := r.inputRate / r.outputRate
+			if first+taps+3*step <= inputFrames {
+				values := r.samples[first-r.start:]
+				a, b, c, d := monoWindows(values, r.kernel, int(step))
+				out = append(out, roundPCM16(a), roundPCM16(b), roundPCM16(c), roundPCM16(d))
+				r.outputFrames += 4
+				r.position += 4 * step
+				continue
+			}
+		}
 		begin := max(first, r.start)
 		end := min(first+taps, inputFrames)
 		phase := r.phase * r.phases / r.outputRate
@@ -106,4 +120,16 @@ func (r *resampler) appendOutput(out []int16, inputFrames, outputFrames int64, f
 
 func roundPCM16(value float64) int16 {
 	return int16(max(-32768, min(32767, math.Round(value))))
+}
+
+// Independent sums allow instruction-level parallelism while preserving
+// the original tap order and rounding of every output sample.
+func monoWindows(x []int16, weights []float64, step int) (a, b, c, d float64) {
+	for i, w := range weights {
+		a += float64(x[i]) * w
+		b += float64(x[i+step]) * w
+		c += float64(x[i+2*step]) * w
+		d += float64(x[i+3*step]) * w
+	}
+	return
 }

@@ -19,13 +19,19 @@ func New(n int) *Plan {
 		panic("mdct: invalid transform length")
 	}
 	m := n / 2
-	p := &Plan{n: n, order: make([]int, m), rotate: make([]complex128, m), roots: make([]complex128, m/2)}
+	p := &Plan{n: n, order: make([]int, m/2), rotate: make([]complex128, m), roots: make([]complex128, m-2)}
 	unit := func(angle float64) complex128 { s, c := math.Sincos(angle); return complex(c, s) }
-	for i := range m {
+	for i := range p.order {
 		p.order[i] = int(bits.Reverse(uint(i)) >> (bits.UintSize - bits.Len(uint(m-1))))
+	}
+	for i := range m {
 		p.rotate[i] = unit(-math.Pi * (float64(i) + 0.125) / float64(n))
-		if i < m/2 {
-			p.roots[i] = unit(-2 * math.Pi * float64(i) / float64(m))
+	}
+	// Pack each stage consecutively, so adjacent butterflies can load
+	// two complex roots at once. The first stage needs only unity.
+	for half := 2; half < m; half *= 2 {
+		for i := range half {
+			p.roots[half-2+i] = unit(-math.Pi * float64(i) / float64(half))
 		}
 	}
 	return p
@@ -34,21 +40,17 @@ func New(n int) *Plan {
 // Cosine computes an unscaled DCT-IV. dst and x can alias. scratch must
 // contain at least N/2 entries and belongs to the caller.
 func (p *Plan) Cosine(dst, x []float64, scratch []complex128) {
-	n := p.n
-	z := scratch[:n/2]
+	n, m := p.n, p.n/2
+	z := scratch[:m]
+	// Inputs m/2 complex samples apart are adjacent in bit-reversed
+	// order. Do their unity butterfly before writing scratch.
 	for i, j := range p.order {
-		z[j] = complex(x[2*i], x[n-1-2*i]) * p.rotate[i]
+		a := complex(x[2*i], x[n-1-2*i]) * p.rotate[i]
+		b := complex(x[m+2*i], x[m-1-2*i]) * p.rotate[m/2+i]
+		z[j], z[j+1] = a+b, a-b
 	}
-	for half := 1; half < len(z); half *= 2 {
-		step := len(z) / (2 * half)
-		for start := 0; start < len(z); start += 2 * half {
-			for i := 0; i < half; i++ {
-				a := z[start+i]
-				b := z[start+half+i] * p.roots[i*step]
-				z[start+i] = a + b
-				z[start+half+i] = a - b
-			}
-		}
+	if m >= 4 {
+		fft(z, p.roots)
 	}
 	for i, v := range z {
 		q := v * p.rotate[i]
@@ -64,4 +66,20 @@ func (p *Plan) Forward(dst, x []float64, scratch []complex128) {
 		dst[h+i] = x[i] - x[2*h-1-i]
 	}
 	p.Cosine(dst, dst, scratch)
+}
+
+// fftScalar is also the reference for the SIMD kernels. z contains a
+// power of two complex values with the first butterfly already applied.
+func fftScalar(z, roots []complex128) {
+	for half := 2; half < len(z); half *= 2 {
+		w := roots[half-2 : 2*half-2]
+		for start := 0; start < len(z); start += 2 * half {
+			lo := z[start : start+half]
+			hi := z[start+half : start+2*half]
+			for i, r := range w {
+				a, b := lo[i], hi[i]*r
+				lo[i], hi[i] = a+b, a-b
+			}
+		}
+	}
 }

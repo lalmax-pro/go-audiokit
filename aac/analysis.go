@@ -16,20 +16,16 @@ func (p *elementEncoder) encodeBlock() {
 	for limit > 1 && edge[limit-1]*rate >= cutoff*2*FrameLen {
 		limit--
 	}
-	win := largeWindow[0]
+	win := (*[FrameLen]float64)(largeWindow[0])
 	for c := range p.lanes {
 		a := &p.lanes[c]
-		for k := range FrameLen {
-			p.block[k] = a.previous[k] * win[k]
-			p.block[FrameLen+k] = a.current[k] * win[FrameLen-1-k]
-		}
-		longMDCT.Forward(a.spectrum[:], p.block[:], p.fft[:])
-		for i := range a.spectrum {
+		foldWindow(&a.spectrum, &a.pcm[(p.current+2)%3], &a.pcm[p.current], win)
+		longMDCT.Cosine(a.spectrum[:], a.spectrum[:], p.fft[:])
+		for i := 0; i < edge[limit]; i++ {
 			a.spectrum[i] *= 2
 		}
-		a.previous = a.current
-		a.current = a.incoming
 	}
+	p.current = (p.current + 1) % 3
 	common := len(p.lanes) == 2
 	ms := false
 	bits := min(3072, 64000*FrameLen/rate)

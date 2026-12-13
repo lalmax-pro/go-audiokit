@@ -12,7 +12,8 @@ type qmfInput struct {
 	samples [40]qmfSlot
 }
 type qmfOutput struct {
-	delay [1280]float64
+	delay [10][128]float64
+	head  int
 }
 
 func phase(phi float64) complex128 {
@@ -53,8 +54,10 @@ func (q *qmfInput) analyze(pcm []float64) {
 			q.history[n] = pcm[t*32+31-n]
 		}
 		var folded [64]float64
-		for n, x := range q.history {
-			folded[n%64] += x * prototype[2*n]
+		for j := range 5 {
+			for n, x := range q.history[j*64 : (j+1)*64] {
+				folded[n] += x * prototype[128*j+2*n]
+			}
 		}
 		var a, b [32]float64
 		for i := range a {
@@ -69,22 +72,25 @@ func (q *qmfInput) analyze(pcm []float64) {
 }
 
 func (q *qmfOutput) synthesize(slot *qmfSlot, pcm []float64) {
-	copy(q.delay[128:], q.delay[:1152])
+	// Rotate slots instead of shifting 1,152 samples per synthesis step.
+	q.head = (q.head + len(q.delay) - 1) % len(q.delay)
+	slotOut := &q.delay[q.head]
 	var a, b [64]float64
 	for k, v := range slot {
 		a[k], b[63-k] = real(v), imag(v)
 	}
 	modulate(synthesisBank, a[:], b[:])
 	for i := range a {
-		q.delay[i] = (b[i] - a[i]) / 64
-		q.delay[127-i] = (b[i] + a[i]) / 64
+		slotOut[i] = (b[i] - a[i]) / 64
+		slotOut[127-i] = (b[i] + a[i]) / 64
 	}
-	for n := range 64 {
-		var v float64
-		for j := range 5 {
-			i := 128*j + n
-			v += q.delay[2*128*j+n]*prototype[i] + q.delay[2*128*j+192+n]*prototype[i+64]
+	clear(pcm[:64])
+	for j := range 5 {
+		even := &q.delay[(q.head+2*j)%len(q.delay)]
+		odd := &q.delay[(q.head+2*j+1)%len(q.delay)]
+		w := (*[128]float64)(prototype[128*j:])
+		for n := range 64 {
+			pcm[n] += even[n]*w[n] + odd[64+n]*w[64+n]
 		}
-		pcm[n] = v
 	}
 }

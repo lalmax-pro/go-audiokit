@@ -50,6 +50,7 @@ gofmt -l aac api decoder demo encoder examples g711 g726 internal scripts/checka
 if [[ -s "$out/format.txt" ]]; then cat "$out/format.txt"; exit 1; fi
 go vet ./...
 go test -count=1 ./... > "$out/test.txt"
+go test -tags=purego -count=1 ./... > "$out/test-purego.txt"
 CGO_ENABLED=1 go test -race -count=1 ./... > "$out/race.txt"
 go test ./aac -run '^$' -fuzz '^FuzzAccessUnit$' -fuzztime=30s -parallel=3 > "$out/fuzz.txt"
 bash scripts/verify-audio-examples.sh --out "$out/audio" --player > "$out/audio.txt"
